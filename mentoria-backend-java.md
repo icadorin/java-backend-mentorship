@@ -120,6 +120,13 @@ Durante exercícios, o objetivo é tentar resolver o problema antes de buscar um
 
 A IA será utilizada como **mentor e revisor**, não como substituta da implementação.
 
+### O que a IA pode e não pode fazer no repositório
+
+- **Pode:** editar este documento (`mentoria-backend-java.md`) para manter progresso e estado atual em dia.
+- **Não pode:** alterar código, criar ou editar exercícios ou fazer commits. Isso é sempre feito pelo aluno.
+- **Anotações dos tópicos (`.md`):** a IA só formata (títulos, blocos de código, erros de digitação) quando o aluno pedir. O conteúdo é sempre do aluno.
+- Na correção, a IA aponta o problema e faz perguntas. Não entrega o código corrigido.
+
 ---
 
 ## Como cada assunto será estudado
@@ -137,37 +144,27 @@ A IA será utilizada como **mentor e revisor**, não como substituta da implemen
 
 ## Estrutura do Repositório
 
-Cada pasta de tópico (a partir do Módulo 1) conterá sua documentação teórica (`README.md`) e o diretório `exercicio/`.
+Cada pasta de tópico contém as anotações teóricas (perguntas e respostas em Markdown) e uma pasta com os exercícios. Arquivos `.class` ficam fora do Git (`.gitignore`).
+
+Estrutura atual:
 
 ```text
-backend-java-mentoria/
+java-backend-mentorship/
 │
-├── README.md
+├── mentoria-backend-java.md          ← este documento
+├── .gitignore                        ← *.class
 │
-├── 01-poo/
-│   ├── 01-classes-e-objetos/
-│   │   ├── README.md
-│   │   └── exercicio/
-│   │       └── Main.java
-│   │
-│   ├── 02-construtores/
-│   │   ├── README.md
-│   │   └── exercicio/
-│   │       └── Main.java
-│   │
-│   ├── 03-encapsulamento-e-acesso/
-│   │   ├── README.md
-│   │   └── exercicio/
-│   │
-│   └── ...
-│
-├── 02-java-moderno/
-│   ├── 01-var/
-│   ├── 02-records/
-│   └── ...
-│
-└── ...
+└── modulo-1-Fundamentos-e-diagnostico/   ← conteúdo do Módulo 1 (POO)
+    ├── 01-classes-e-objetos/          README.md
+    ├── 02-construtores/               README.md + exercicio/
+    ├── 03-estado-atributos-e-variaveis/  README.md + exercicio/
+    ├── 04-encapsulamento-e-acesso/    04-encapsulamento-e-acesso.md + exercicio/
+    ├── 05-composicao/                 composicao.md + exercicios/
+    ├── 06-heranca/                    heranca.md + exercicios/
+    └── 07-polimorfismo/               polimorfismo.md + exercicios/
 ```
+
+> **Observação:** o nome da pasta (`modulo-1-Fundamentos-e-diagnostico`) não bate com o currículo abaixo, onde Fundamentos e Diagnóstico é o Módulo 0 e o Módulo 1 é POO. Os nomes dos arquivos de anotação também variam (`README.md`, `<topico>.md`) e a pasta de exercícios aparece como `exercicio/` e `exercicios/`. Fica a critério do aluno padronizar. Sugestão para os próximos módulos: `modulo-N-<nome>/NN-<topico>/<topico>.md` + `exercicios/`.
 
 ---
 
@@ -289,10 +286,28 @@ backend-java-mentoria/
 
 ## Estado Atual
 
+_Atualizado em 24/11/2026._
+
 - **Módulo:** 1 — Programação Orientada a Objetos
-- **Assunto atual:** Encapsulamento e Modificadores de Acesso (`03-encapsulamento-e-acesso`)
-- **Status:** Em andamento (Teoria)
-- **Próximo objetivo:** Iniciar o estudo teórico sobre Encapsulamento e Modificadores de Acesso (private, package-private, protected, public).
+- **Assunto atual:** Polimorfismo (`07-polimorfismo`)
+- **Etapa:** Correção / Consolidação
+- **Feito:**
+  - Teoria anotada em `polimorfismo.md` (seções 1 a 9).
+  - Exercício com lista de `Animal`, upcasting e downcasting.
+  - Downcast seguro com `instanceof` nas duas formas: verificação + cast explícito, e pattern matching (`instanceof Dog d`).
+- **Pendente para fechar o tópico:**
+  - ~~Declarar a lista como `List<Animal>`~~: **concluído**. `List` é o contrato e `ArrayList` é a implementação. Pela referência `List`, só os métodos do contrato ficam acessíveis (`trimToSize()` não compila). Trocar a implementação muda só a linha do `new`. Falta anotar isso na seção 5 do `polimorfismo.md`.
+  - Revisar as perguntas de consolidação, que ainda têm lacunas:
+    1. ~~Diferença entre **compilar** e **rodar** no cast~~: **concluído**. Um `(Dog)` sobre uma referência `Animal` compila e falha em execução com `ClassCastException`. Sobre uma referência `Cat`, falha na compilação, porque são classes irmãs. O compilador só olha o tipo da referência. A JVM confere o objeto real. Regra: o cast roda se o objeto criado no `new` for do tipo do cast ou de uma subclasse dele. Testado com hierarquias invertidas (`Cat extends Dog`: roda, é upcast; `Dog extends Cat`: `ClassCastException`). Verificação final acertada em 26/11/2026. Seção 10 escrita no `polimorfismo.md`, incluindo o cast entre irmãs.
+    2. Quem escolhe o método na **sobrescrita** (JVM, em tempo de execução) e na **sobrecarga** (compilador, pelo tipo da referência).
+    3. `feed(Animal)` vs `feed(Dog)` chamado com `Animal x = new Dog()`: entender por que imprime "animal".
+    4. Por que um `Animal` genérico com `makeSound()` imprimindo "Emitir som" é um problema de design. Essa pergunta faz a ponte para o tópico 08.
+- **Próximo objetivo:** `08-abstracao-e-interfaces`, começando pela classe abstrata (`abstract class Animal`, `abstract void makeSound()`).
+
+### Pendências gerais
+
+- `06-heranca`: a troca de `heranca.txt` por `heranca.md` ainda não foi commitada.
+- `07-polimorfismo`: tópico inteiro ainda não commitado.
 
 ---
 
